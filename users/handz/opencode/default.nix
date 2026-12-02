@@ -3,6 +3,7 @@
 {
   imports = [
     ./skills
+    ./permissions
   ];
 
   home-manager.users.${user-info.name} = {
