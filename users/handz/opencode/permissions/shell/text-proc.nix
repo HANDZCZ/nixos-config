@@ -10,8 +10,6 @@
         "wc *"
         "echo *"
         "printf *"
-        "sed *"
-        "awk *"
 
         "jq *"
         "yq *"
