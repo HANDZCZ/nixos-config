@@ -2,11 +2,14 @@
 
 {
   home-manager.users.${user-info.name} = {
-    programs.opencode.settings.permissions."shell" = {
-      "find *" = "allow";
-      "fd" = "allow";
-      "fd -- *" = "allow";
-      "grep *" = "allow";
-    };
+    programs.opencode.permissions = [{
+      actions = [ "shell" ];
+      allow = [
+        "find *"
+        "fd"
+        "fd -- *"
+        "grep *"
+      ];
+    }];
   };
 }

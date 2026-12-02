@@ -2,30 +2,33 @@
 
 {
   home-manager.users.${user-info.name} = {
-    programs.opencode.settings.permissions."shell" = {
-      # Read
-      "cat *" = "allow";
-      "nl *" = "allow";
-      "less *" = "allow";
-      "head *" = "allow";
-      "tail *" = "allow";
+    programs.opencode.permissions = [{
+      actions = [ "shell" ];
+      allow = [
+        # Read
+        "cat *"
+        "nl *"
+        "less *"
+        "head *"
+        "tail *"
 
-      # Compare
-      "diff *" = "allow";
-      "cmp *" = "allow";
-      "comm *" = "allow";
+        # Compare
+        "diff *"
+        "cmp *"
+        "comm *"
 
-      # Info
-      "file *" = "allow";
-      "ls *" = "allow";
-      "readlink *" = "allow";
-      "pwd" = "allow";
-      "stat *" = "allow";
-      "basename *" = "allow";
-      "dirname *" = "allow";
-      "realpath *" = "allow";
-      "du *" = "allow";
-      "df *" = "allow";
-    };
+        # Info
+        "file *"
+        "ls *"
+        "readlink *"
+        "pwd"
+        "stat *"
+        "basename *"
+        "dirname *"
+        "realpath *"
+        "du *"
+        "df *"
+      ];
+    }];
   };
 }

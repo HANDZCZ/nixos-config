@@ -2,9 +2,12 @@
 
 {
   home-manager.users.${user-info.name} = {
-    programs.opencode.settings.permissions."shell" = {
-      "dig *" = "allow";
-      "nslookup *" = "allow";
-    };
+    programs.opencode.permissions = [{
+      actions = [ "shell" ];
+      allow = [
+        "dig *"
+        "nslookup *"
+      ];
+    }];
   };
 }

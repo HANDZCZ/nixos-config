@@ -2,17 +2,20 @@
 
 {
   home-manager.users.${user-info.name} = {
-    programs.opencode.settings.permissions."shell" = {
-      "cut *" = "allow";
-      "sort *" = "allow";
-      "wc *" = "allow";
-      "echo *" = "allow";
-      "printf *" = "allow";
-      "sed *" = "allow";
-      "awk *" = "allow";
+    programs.opencode.permissions = [{
+      actions = [ "shell" ];
+      allow = [
+        "cut *"
+        "sort *"
+        "wc *"
+        "echo *"
+        "printf *"
+        "sed *"
+        "awk *"
 
-      "jq *" = "allow";
-      "yq *" = "allow";
-    };
+        "jq *"
+        "yq *"
+      ];
+    }];
   };
 }

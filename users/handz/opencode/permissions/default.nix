@@ -5,13 +5,29 @@
     |> lib.mapAttrsToList (name: _: import ./${name});
 
   home-manager.users.${user-info.name} = {
-    programs.opencode.settings.permissions = {
-      "*" = "ask";
-      "glob"."*" = "allow";
-      "grep"."*" = "allow";
-      "webfetch"."*" = "allow";
-      "websearch"."*" = "allow";
-      "generate_image" = "ask";
-    };
+    programs.opencode.permissions = [
+      {
+        actions = [
+          "*"
+          "edit"
+          "shell"
+          "generate_image"
+          "external_directory"
+        ];
+        ask = [ "*" ];
+        priority = 0;
+      }
+      {
+        actions = [
+          "read"
+          "glob"
+          "grep"
+          "webfetch"
+          "websearch"
+          "question" ];
+        allow = [ "*" ];
+        priority = 10;
+      }
+    ];
   };
 }

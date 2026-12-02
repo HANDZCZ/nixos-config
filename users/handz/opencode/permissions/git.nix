@@ -2,17 +2,18 @@
 
 {
   home-manager.users.${user-info.name} = {
-    programs.opencode.settings.permissions = {
-      "shell" = {
-        "git -C * diff *" = "allow";
-        "git -C * log *" = "allow";
-        "git -C * show *" = "allow";
-        "git -C * status *" = "allow";
-        "git diff *" = "allow";
-        "git log *" = "allow";
-        "git show *" = "allow";
-        "git status *" = "allow";
-      };
-    };
+    programs.opencode.permissions = [{
+      actions = [ "shell" ];
+      allow = [
+        "git -C * diff *"
+        "git -C * log *"
+        "git -C * show *"
+        "git -C * status *"
+        "git diff *"
+        "git log *"
+        "git show *"
+        "git status *"
+      ];
+    }];
   };
 }

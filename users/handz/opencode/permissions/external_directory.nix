@@ -2,12 +2,12 @@
 
 {
   home-manager.users.${user-info.name} = {
-    programs.opencode.settings.permissions = {
-      "external_directory" = {
-        "*" = "ask";
-        "/nix/store/*" = "allow";
-        "~/.local/share/opencode/*" = "allow";
-      };
-    };
+    programs.opencode.permissions = [{
+      actions = [ "external_directory" ];
+      allow = [
+        "/nix/store/*"
+        "~/.local/share/opencode/*"
+      ];
+    }];
   };
 }

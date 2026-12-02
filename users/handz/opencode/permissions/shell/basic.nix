@@ -2,13 +2,16 @@
 
 {
   home-manager.users.${user-info.name} = {
-    programs.opencode.settings.permissions."shell" = {
-      "man *" = "allow";
-      "type *" = "allow";
-      "test *" = "allow";
-      "which *" = "allow";
-      "command -v *" = "allow";
-      "date *" = "allow";
-    };
+    programs.opencode.permissions = [{
+      actions = [ "shell" ];
+      allow = [
+        "man *"
+        "type *"
+        "test *"
+        "which *"
+        "command -v *"
+        "date *"
+      ];
+    }];
   };
 }
