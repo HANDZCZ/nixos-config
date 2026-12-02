@@ -113,6 +113,7 @@ let
       ./containerization.nix
       ./akcenta
       ./atuin.nix
+      ./opencode
     ];
 
     # ------ SERVERS ------
