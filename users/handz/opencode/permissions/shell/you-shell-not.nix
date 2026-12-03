@@ -9,8 +9,12 @@
         "*sed *"
         "*awk *"
         "*tee *"
+        "*find *-ok*"
         "*find *-exec*"
+        "*find *-execdir*"
         "*find *-delete*"
+        "*git commit*"
+        "*git push*"
       ];
       priority = 5000;
     }];

@@ -19,7 +19,7 @@
         "*.ssh/*id_*"
         "*.git*"
       ];
-      priority = 5000;
+      priority = 150000;
     }];
   };
 }
