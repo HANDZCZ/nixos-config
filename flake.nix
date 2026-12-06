@@ -123,6 +123,15 @@
         home-manager.follows = "home-manager";
       };
     };
+
+    nix-opencode = {
+      url = "github:HANDZCZ/nix-opencode";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+        flake-parts.follows = "flake-parts";
+      };
+    };
   };
 
   nixConfig = {

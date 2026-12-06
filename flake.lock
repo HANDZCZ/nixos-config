@@ -228,6 +228,32 @@
         "type": "github"
       }
     },
+    "nix-opencode": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796581835,
+        "narHash": "sha256-J10J7p5u9U8uxQva09aQfvDxytUtppWUVndVYA4SdhI=",
+        "owner": "HANDZCZ",
+        "repo": "nix-opencode",
+        "rev": "2a34d72a431d55e1edc5a90ba4b7affc2e9517c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "HANDZCZ",
+        "repo": "nix-opencode",
+        "type": "github"
+      }
+    },
     "nix-tools-steam": {
       "inputs": {
         "flake-parts": [
@@ -453,6 +479,7 @@
         "niri-nix": "niri-nix",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-gaming": "nix-gaming",
+        "nix-opencode": "nix-opencode",
         "nix-tools-steam": "nix-tools-steam",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixcord": "nixcord",
