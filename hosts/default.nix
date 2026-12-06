@@ -8,6 +8,7 @@ rec {
     nix-cachyos-kernel.overlays.pinned
     nix-gaming.overlays.default
     nix-vscode-extensions.overlays.default
+    nix-opencode.overlays.default
     (final: prev: import ../packages prev)
   ] ++ (import ../overlays inputs);
 
@@ -60,6 +61,7 @@ rec {
           inputs.nixcord.homeModules.nixcord
           inputs.sofka.homeManagerModules.default
           inputs.multiverse.homeManagerModules.default
+          inputs.nix-opencode.homeModules.default
         ];
         extraSpecialArgs = {
           inherit inputs pkgs-unstable host-info;
