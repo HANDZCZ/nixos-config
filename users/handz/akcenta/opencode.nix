@@ -1,13 +1,12 @@
-{ user-info, hm-config, pkgs, ... }:
+{ user-info, ... }:
 
-let
-  skills = pkgs.ai-agents.skills;
-in {
+{
   home-manager.users.${user-info.name} = {
     programs.opencode = {
-      skills = {
-        inherit (skills)
-          devops-security;
+      nx = {
+        bundles = {
+          devops-security-skills.enable = true;
+        };
       };
     };
   };

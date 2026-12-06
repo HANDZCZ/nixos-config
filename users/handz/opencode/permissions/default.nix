@@ -5,7 +5,7 @@
     |> lib.mapAttrsToList (name: _: import ./${name});
 
   home-manager.users.${user-info.name} = {
-    programs.opencode.permissions = [
+    programs.opencode.nx.permissions.rules = [
       {
         actions = [
           "*"

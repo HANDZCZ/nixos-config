@@ -1,14 +1,26 @@
-{ user-info, pkgs, ... }:
+{ user-info, pkgs, lib, ... }:
 
-let
-  skills = pkgs.ai-agents.skills;
-in {
+{
   home-manager.users.${user-info.name} = {
-    programs.opencode.skills = {
-      inherit (skills)
-        stop-slop
-        handoff
-        wait-what;
+    programs.opencode.nx = {
+      addons = {
+        stop-slop.enable = true;
+        ponytail.enable = true;
+        caveman = {
+          enable = true;
+          package = pkgs.nix-opencode.caveman.overrideAttrs (prev: lib.recursiveUpdate prev {
+            passthru.exports._disabled = [ "instructions" ];
+          });
+        };
+      };
+      bundles = {
+        mattpocock-skills = {
+          enable = true;
+          skills.include = [
+            ".+/(handoff|wait-what)"
+          ];
+        };
+      };
     };
   };
 }

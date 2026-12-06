@@ -2,7 +2,7 @@
 
 {
   home-manager.users.${user-info.name} = {
-    programs.opencode.permissions = [{
+    programs.opencode.nx.permissions.rules = [{
       actions = [ "read" "shell" "edit" "grep" ];
       ask = [
         "*.jks*"
