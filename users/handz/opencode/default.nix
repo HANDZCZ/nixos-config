@@ -20,6 +20,7 @@
               passthru.exports._disabled = [ "instructions" ];
             });
           };
+          opencode-litellm.enable = true;
         };
 
         bundles = {
