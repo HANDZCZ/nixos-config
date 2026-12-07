@@ -241,11 +241,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796581835,
-        "narHash": "sha256-J10J7p5u9U8uxQva09aQfvDxytUtppWUVndVYA4SdhI=",
+        "lastModified": 1796649038,
+        "narHash": "sha256-9jlhfeVGAbbQmqwKfU92Hla+JEkUrRaZubaBR6/H+cM=",
         "owner": "HANDZCZ",
         "repo": "nix-opencode",
-        "rev": "2a34d72a431d55e1edc5a90ba4b7affc2e9517c2",
+        "rev": "972bf566086734c7c6913d6b65f143cbd8d04416",
         "type": "github"
       },
       "original": {
