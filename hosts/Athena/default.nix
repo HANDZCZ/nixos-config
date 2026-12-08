@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, lib, ... }:
 
 let
   network-defs = {
@@ -45,6 +45,7 @@ let
         |> lib.mapAttrs (_: val: { microvm = val; })
       else {}
     );
+  the-cfg = import ../../configs/ol.nix { inherit lib; };
 in {
   imports = [
     ./hardware-configuration.nix
@@ -56,7 +57,7 @@ in {
     ./VM.nix
   ];
 
-  _module.args = { inherit networks; };
+  _module.args = { inherit networks the-cfg; };
 
   systemd.network.symm-net = {
     enable = true;
