@@ -58,7 +58,6 @@ let
       ./xdg_portals.nix
       ./zerotierone.nix
       ./nemo.nix
-      ./mailspring.nix
       ./nixcord.nix
       ./vscode.nix
       ./containerization.nix

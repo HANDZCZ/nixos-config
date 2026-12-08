@@ -25,7 +25,6 @@ in {
       (mkInPkgsEntry "qbittorrent" "qBittorrent" "qbittorrent --confirm-legal-notice")
       (mkInPkgsEntry "signal-desktop" "Signal" "signal-desktop --start-in-tray")
       (mkCondEntry config.programs.steam.enable "Steam" "steam -nochatui -nofriendsui -silent")
-      (mkInPkgsEntry "mailspring" "Mailspring" "mailspring --background")
     ];
   };
 }
