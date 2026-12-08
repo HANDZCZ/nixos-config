@@ -168,18 +168,16 @@ rec {
     };
 
     # Reduce journal size
-    services.journald = {
-      extraConfig = ''
-        Storage=persistent
-        SystemMaxUse=128M
-        SystemMaxFileSize=16M
-        SystemMaxFiles=8
-        RuntimeMaxUse=16M
-        RuntimeMaxFileSize=4M
-        Compress=yes
-        MaxRetentionSec=7d
-      '';
-      rateLimitBurst = 2000;
+    services.journald.settings.Journal = {
+      Storage = "persistent";
+      SystemMaxUse = "128M";
+      SystemMaxFileSize = "16M";
+      SystemMaxFiles = "8";
+      RuntimeMaxUse = "16M";
+      RuntimeMaxFileSize = "4M";
+      Compress = true;
+      MaxRetentionSec = "7d";
+      RateLimitBurst = 2000;
     };
 
     microvm = {
