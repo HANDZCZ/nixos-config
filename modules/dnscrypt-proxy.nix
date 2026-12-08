@@ -1,7 +1,24 @@
 { config, lib, ... }:
 
+# TODO: remove most/all options, they should now be redundant with pkgs.formats.toml as the settings type
 let
   cfg = config.services.dnscrypt-proxy;
+
+  routes = [
+    { server_name = "dnscry.pt-prague-ipv4"; via = [ "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
+    { server_name = "cs-hungary"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "dnscry.pt-anon-jena-ipv4" ]; }
+    { server_name = "dnscry.pt-dusseldorf03-ipv4"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-hungary" ]; }
+    { server_name = "cs-dus"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
+    { server_name = "dnscry.pt-amsterdam03-ipv4"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
+    { server_name = "dnscry.pt-jena-ipv4"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-dus" "anon-cs-hungary" ]; }
+    { server_name = "ksol.io-ns2-dnscrypt-ipv4"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "dnscry.pt-anon-jena-ipv4" ]; }
+    { server_name = "dct-de"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-hungary" ]; }
+    { server_name = "serbica"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
+    { server_name = "dnscry.pt-molln-ipv4"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-hungary" ]; }
+    { server_name = "cs-nl"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
+    { server_name = "cs-ch"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
+    { server_name = "cs-ro"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
+  ];
 in {
   options.services.dnscrypt-proxy = {
     ipv6Support = lib.mkOption {
@@ -47,9 +64,7 @@ in {
         ignored_qtypes = [];
       };
 
-      server_names =
-        config.services.dnscrypt-proxy.settings.anonymized_dns.routes
-        |> lib.map (route: route.server_name);
+      server_names = routes |> lib.map (route: route.server_name);
 
       listen_addresses = cfg.listenOn;
       ipv6_servers = cfg.ipv6Support;
@@ -63,21 +78,7 @@ in {
       cache = cfg.useCache;
       anonymized_dns = {
         skip_incompatible = true;
-        routes = [
-          { server_name = "dnscry.pt-prague-ipv4"; via = [ "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
-          { server_name = "cs-hungary"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "dnscry.pt-anon-jena-ipv4" ]; }
-          { server_name = "dnscry.pt-dusseldorf03-ipv4"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-hungary" ]; }
-          { server_name = "cs-dus"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
-          { server_name = "dnscry.pt-amsterdam03-ipv4"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
-          { server_name = "dnscry.pt-jena-ipv4"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-dus" "anon-cs-hungary" ]; }
-          { server_name = "ksol.io-ns2-dnscrypt-ipv4"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "dnscry.pt-anon-jena-ipv4" ]; }
-          { server_name = "dct-de"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-hungary" ]; }
-          { server_name = "serbica"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
-          { server_name = "dnscry.pt-molln-ipv4"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-hungary" ]; }
-          { server_name = "cs-nl"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
-          { server_name = "cs-ch"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
-          { server_name = "cs-ro"; via = [ "dnscry.pt-anon-prague-ipv4" "anon-cs-de" "anon-cs-dus" "anon-cs-hungary" "dnscry.pt-anon-jena-ipv4" ]; }
-        ];
+        inherit routes;
       };
 
       monitoring_ui = {
