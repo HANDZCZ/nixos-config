@@ -27,7 +27,6 @@
     programs.alacritty = {
       enable = true;
       settings = {
-        general.import = [ "themes/noctalia.toml" ];
         window = {
           padding = { x = 5; y = 5; };
           opacity = 0.8;
