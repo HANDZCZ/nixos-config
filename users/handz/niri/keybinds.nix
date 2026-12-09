@@ -26,15 +26,15 @@ in {
     };
     "Mod+Return" = {
       _props.hotkey-overlay-title = "Run app selector";
-      spawn-sh = "noctalia-shell ipc call launcher toggle";
+      spawn-sh = "noctalia msg panel-toggle launcher";
     };
     "Mod+V" = {
       _props.hotkey-overlay-title = "Clipboard history";
-      spawn-sh = "noctalia-shell ipc call launcher clipboard";
+      spawn-sh = "noctalia msg panel-toggle clipboard";
     };
     "Mod+L" = {
       _props.hotkey-overlay-title = "Lock the screen";
-      spawn-sh = "noctalia-shell ipc call lockScreen lock";
+      spawn-sh = "noctalia msg session lock";
     };
 
     XF86PowerOff = {
@@ -216,7 +216,7 @@ in {
     };
     "Ctrl+Alt+Delete" = {
       _props.hotkey-overlay-title = "Open session menu";
-      spawn-sh = "noctalia-shell ipc call sessionMenu toggle";
+      spawn-sh = "noctalia msg panel-toggle session";
     };
 
     "Mod+P" = {
