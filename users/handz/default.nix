@@ -54,7 +54,7 @@ let
       ../../modules/virt-manager.nix
       ./niri
       ./cursor_icon_themes.nix
-      ./noctalia.nix
+      ./noctalia
       ./xdg_portals.nix
       ./zerotierone.nix
       ./nemo.nix

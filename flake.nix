@@ -27,6 +27,11 @@
       flake = false;
     };
 
+    noctalia-plugins-community = {
+      url = "github:noctalia-dev/community-plugins";
+      flake = false;
+    };
+
     nixcord = {
       url = "github:4evy/nixcord";
       inputs = {

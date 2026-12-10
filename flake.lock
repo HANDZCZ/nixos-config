@@ -457,6 +457,22 @@
         "type": "github"
       }
     },
+    "noctalia-plugins-community": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796826793,
+        "narHash": "sha256-621V0VEPZf5YzaLaI99AzjxkskVu+F2WaKTbYX05ApQ=",
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "rev": "7301e1aaeddf3575e8778f208ea0f41f64932046",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "deploy-rs": "deploy-rs",
@@ -478,6 +494,7 @@
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "noctalia-plugins": "noctalia-plugins",
+        "noctalia-plugins-community": "noctalia-plugins-community",
         "sofka": "sofka",
         "sops-nix": "sops-nix"
       }

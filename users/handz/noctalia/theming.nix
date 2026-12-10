@@ -2,13 +2,6 @@
 
 {
   home-manager.users.${user-info.name} = {
-    programs.noctalia = {
-      enable = true;
-      systemd.enable = true;
-      package = pkgs.noctalia;
-      extraPackages = [];
-    };
-
     gtk =
       let
         settingsVersions = [ "3" "4" ];
