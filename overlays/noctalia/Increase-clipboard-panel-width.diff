@@ -1,0 +1,13 @@
+diff --git a/src/shell/clipboard/clipboard_panel.h b/src/shell/clipboard/clipboard_panel.h
+index 8bde409e7..fa622ac24 100644
+--- a/src/shell/clipboard/clipboard_panel.h
++++ b/src/shell/clipboard/clipboard_panel.h
+@@ -36,7 +36,7 @@ public:
+   void onOpen(std::string_view context) override;
+   void onClose() override;
+ 
+-  float preferredWidth() const override { return scaled(720.0F); }
++  float preferredWidth() const override { return scaled(920.0F); }
+   float preferredHeight() const override { return scaled(560.0F); }
+   LayerShellKeyboard keyboardMode() const override { return LayerShellKeyboard::Exclusive; }
+   bool handleGlobalKey(std::uint32_t sym, std::uint32_t modifiers, bool pressed, bool preedit, bool repeat) override;

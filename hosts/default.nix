@@ -9,6 +9,7 @@ rec {
     nix-gaming.overlays.default
     nix-vscode-extensions.overlays.default
     nix-opencode.overlays.default
+    noctalia.overlays.default
     (final: prev: import ../packages prev)
   ] ++ (import ../overlays inputs);
 

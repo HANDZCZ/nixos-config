@@ -5,6 +5,7 @@
     programs.noctalia = {
       enable = true;
       systemd.enable = true;
+      package = pkgs.noctalia;
       extraPackages = [];
     };
 
