@@ -97,19 +97,20 @@ in {
 
   config = {
     home.packages = lib.optional cfg.wallpaperScript wallpaperScript;
-    systemd.user.services.noctalia-change-wallpaper = lib.mkIf cfg.dailyWallpaper.enable {
-      Unit = {
-        Description = "Set wallpaper after Noctalia is ready";
-        After = [ "noctalia.service" ];
-        Wants = [ "noctalia.service" ];
-      };
+    systemd.user.services = lib.mkIf cfg.dailyWallpaper.enable {
+      noctalia.Unit.Wants = [ "noctalia-change-wallpaper.service" ];
+      noctalia-change-wallpaper = {
+        Unit = {
+          Description = "Set wallpaper after Noctalia is ready";
+          After = [ "noctalia.service" ];
+          Wants = [ "noctalia.service" ];
+        };
 
-      Service = {
-        Type = "oneshot";
-        ExecStart = ''${lib.getExe wallpaperScript} --daily "${cfg.dailyWallpaper.directory}"'';
+        Service = {
+          Type = "oneshot";
+          ExecStart = ''${lib.getExe wallpaperScript} --daily "${cfg.dailyWallpaper.directory}"'';
+        };
       };
-
-      Install.WantedBy = [ config.wayland.systemd.target ];
     };
   };
 }
