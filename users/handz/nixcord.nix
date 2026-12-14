@@ -36,6 +36,10 @@
         };
         betterSettings.enable = true;
         betterUploadButton.enable = true;
+        betterYouTubeEmbeds = {
+          enable = true;
+          youtubeDescription = true;
+        };
         biggerStreamPreview.enable = true;
         callTimer = {
           enable = true;
@@ -60,13 +64,8 @@
         fakeNitro.enable = true;
         fakeProfileThemes.enable = true;
         fixImagesQuality.enable = true;
-        fixYoutubeEmbeds = {
-          enable = true;
-          youtubeDescription = true;
-        };
         forceOwnerCrown.enable = true;
         fullSearchContext.enable = true;
-        fullUserInChatbox.enable = true;
         gameActivityToggle.enable = true;
         greetStickerPicker.enable = true;
         imageFilename = {
@@ -163,7 +162,6 @@
         voiceDownload.enable = true;
         volumeBooster.enable = true;
         whoReacted.enable = true;
-        youtubeAdblock.enable = true;
         # Equicord
         betterAudioPlayer.enable = true;
         characterCounter.enable = true;
