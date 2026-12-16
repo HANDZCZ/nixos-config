@@ -16,6 +16,9 @@
           helm-git
         ];
       })
+      kubeconform
+      fluxcd
+      talosctl
     ];
   };
 }
