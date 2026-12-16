@@ -186,4 +186,8 @@ in {
     home.homeDirectory = "/home/${user-info.name}";
     home.stateVersion = "25.11";
   };
+
+  # Fix for dead .gvfs mount in home and owned by root
+  # Issue: https://github.com/nix-community/home-manager/issues/10300
+  systemd.services."home-manager-${user-info.name}".environment.GIO_USE_VFS = "local";
 }
