@@ -56,6 +56,7 @@
       width = 810;
     };
     idle = {
+      pre_action_fade_seconds = 5;
       behavior = {
         screen-off = {
           action = "screen_off";
@@ -110,17 +111,24 @@
           variant = "default";
         }
         {
-          action = "reboot";
+          action = "logout";
           countdown_seconds = 10.0;
           enabled = true;
           shortcut = "KP_2";
           variant = "default";
         }
         {
-          action = "shutdown";
+          action = "reboot";
           countdown_seconds = 10.0;
           enabled = true;
           shortcut = "KP_3";
+          variant = "default";
+        }
+        {
+          action = "shutdown";
+          countdown_seconds = 10.0;
+          enabled = true;
+          shortcut = "KP_6";
           variant = "destructive";
         }
       ];
