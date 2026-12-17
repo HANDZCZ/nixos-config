@@ -263,11 +263,11 @@
         "umip-kmod": "umip-kmod"
       },
       "locked": {
-        "lastModified": 1796764874,
-        "narHash": "sha256-488jqO3B1Yw8wcoG2n98v2t33TjpG1Y6acwBr2hUftA=",
+        "lastModified": 1797543408,
+        "narHash": "sha256-/XIyI6qp892t2ne+CRRKZiwyrTEu5aMdMc6wQTUaLWk=",
         "owner": "HANDZCZ",
         "repo": "nix-tools-steam",
-        "rev": "6226fb79877da59277482c4c514bee622b8f6dc2",
+        "rev": "ff89ef18b95dac61ba0ed6cd6fe740da87290380",
         "type": "github"
       },
       "original": {
