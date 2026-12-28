@@ -19,6 +19,7 @@
       kubeconform
       fluxcd
       talosctl
+      crtui
     ];
   };
 }
