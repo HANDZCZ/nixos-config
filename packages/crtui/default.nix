@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "crtui";
-  version = "0.4.1";
+  version = "git-${lib.sources.shortRev finalAttrs.src.rev}";
 
   src = fetchFromGitHub {
-    owner = "ksckaan1";
+    owner = "HANDZCZ";
     repo = "crtui";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-+dkmXHSZALS0Id1K+/iiya+rgpCnPfeBUjShN3okhqs=";
+    rev = "55446daeb411aba0eda1b15a14e41e7843b16013";
+    hash = "sha256-cBlA1dWHe1iTUPzV68Y3upQEMlpi7Dc2AOXZCktVZqQ=";
   };
 
   vendorHash = "sha256-7XEoEuU/pzMSNzeCSQh014Kbc7Q00q/URD5FXYM21fc=";
