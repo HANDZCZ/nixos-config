@@ -20,6 +20,8 @@
     "video=DP-2:2560x1440@180"
   ];
 
+  hardware.nvidia-container-toolkit.enable = true;
+
   services.beesd.filesystems = let
     mkFsConf = label: size: {
       "${label}" = {
