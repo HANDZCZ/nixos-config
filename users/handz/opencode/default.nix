@@ -3,16 +3,12 @@
 {
   imports = [
     ./permissions
+    ./package.nix
   ];
 
   home-manager.users.${user-info.name} = {
     programs.opencode = {
       enable = true;
-      extraPackages = with pkgs; [
-        python3
-        jq
-        yq
-      ];
 
       nx = {
         permissions.enable = true;
