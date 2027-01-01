@@ -131,6 +131,15 @@
         flake-parts.follows = "flake-parts";
       };
     };
+
+    jailed-agents = {
+      url = "github:andersonjoseph/jailed-agents";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        llm-agents.inputs.nixpkgs.follows = "nixpkgs";
+        llm-agents.inputs.flake-parts.follows = "flake-parts";
+      };
+    };
   };
 
   nixConfig = {
