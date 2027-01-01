@@ -64,6 +64,8 @@ let
       ./qimgv.nix
       ./distrobox.nix
       ./gaming.nix
+      ./opencode
+      ./opencode/providers/strata-local.nix
       {
         home-manager.users.${user-info.name} = {
           imports = [
