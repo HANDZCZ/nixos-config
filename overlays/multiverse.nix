@@ -1,6 +1,7 @@
 inputs: final: prev: let
   pins = {
     opencode = "2.4.1";
+    niri = "26.12";
   };
 in
   inputs.multiverse.lib.pinOverlay {
