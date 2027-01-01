@@ -18,6 +18,7 @@
         "*.local/share/atuin*"
         "*.ssh/*id_*"
         "*.git*"
+        "*.kube/*"
       ];
       priority = 150000;
     }];

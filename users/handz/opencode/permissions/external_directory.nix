@@ -7,6 +7,7 @@
       allow = [
         "/nix/store/*"
         "~/.local/share/opencode/*"
+        "/tmp/*"
       ];
     }];
   };
