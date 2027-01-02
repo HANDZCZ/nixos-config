@@ -29,7 +29,7 @@
           mattpocock-skills = {
             enable = true;
             skills.include = [
-              ".+/(handoff|wait-what)"
+              ".+/(handoff|wait-what|grilling)"
             ];
           };
         };
