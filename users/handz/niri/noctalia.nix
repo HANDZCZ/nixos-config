@@ -9,8 +9,11 @@
       layer-rule = [
         # Don't show noctalia notifications in screen capture
         {
-          match._props.namespace = "^noctalia-notifications$";
-          block-out-from = "screen-capture";
+          match._props.namespace = "^noctalia-notification$";
+          block-out-from = {
+            _args = [ "screen-capture" ];
+            _props.kind = "hide";
+          };
         }
 
         # Set the overview wallpaper on the backdrop

@@ -44,7 +44,10 @@
 
       open-focused = false;
       default-floating-position._props = { x = 0; y = 0; relative-to = "bottom-right"; };
-      block-out-from = "screen-capture";
+      block-out-from = {
+        _args = [ "screen-capture" ];
+        _props.kind = "hide";
+      };
     }
 
     {
